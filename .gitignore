@@ -1,0 +1,3 @@
+openwrt-build/
+local-build.sh
+*.log

@@ -169,6 +169,18 @@ jobs:
     - name: Get Current Date
       run: echo "CURRENT_DATE=$(date '+%Y%m%d%H%M%S')" >> $GITHUB_ENV
       
+    - name: Save firmware artifacts
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ax6-nss-firmware
+        path: |
+          upload/*
+          openwrt/bin/targets/qualcommax/ipq807x/*.bin
+          openwrt/bin/targets/qualcommax/ipq807x/*.ubi
+        retention-days: 7
+        if-no-files-found: warn
+
     - name: Upload OpenWrt Firmware to Release
       uses: ncipollo/release-action@main
       with:

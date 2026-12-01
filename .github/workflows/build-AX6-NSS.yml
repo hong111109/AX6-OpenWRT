@@ -89,7 +89,8 @@ jobs:
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        sudo -E apt-get -qq update -y -o Acquire::http::Timeout=30 -o Acquire::Retries=3
+        sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1 || true
+        sudo -E apt-get -qq update -y -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=15 -o Acquire::Retries=2 -o Acquire::http::Pipeline-Depth=0
         sudo -E apt-get -qq install -y \
           build-essential clang flex bison g++ gawk gcc-multilib g++-multilib \
           gettext git libncurses-dev libssl-dev python3 python3-distutils-extra \

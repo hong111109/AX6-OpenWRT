@@ -14,6 +14,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 180
 
     steps:
     - name: Check machine configuration
@@ -84,10 +85,12 @@ jobs:
       uses: actions/checkout@main
       
     - name: Initialize environment
+      timeout-minutes: 15
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        sudo -E apt-get -qq update -y
+        sudo sed -i 's|http://archive.ubuntu.com|http://mirrors.aliyun.com|g; s|http://security.ubuntu.com|http://mirrors.aliyun.com|g' /etc/apt/sources.list
+        sudo -E apt-get -qq update -y -o Acquire::http::Timeout=20 -o Acquire::Retries=2
         sudo -E apt-get -qq install -y \
           build-essential clang flex bison g++ gawk gcc-multilib g++-multilib \
           gettext git libncurses-dev libssl-dev python3 python3-distutils-extra \

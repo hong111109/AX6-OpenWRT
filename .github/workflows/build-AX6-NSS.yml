@@ -89,8 +89,7 @@ jobs:
       env:
         DEBIAN_FRONTEND: noninteractive
       run: |
-        sudo sed -i 's|http://archive.ubuntu.com|http://mirrors.aliyun.com|g; s|http://security.ubuntu.com|http://mirrors.aliyun.com|g' /etc/apt/sources.list
-        sudo -E apt-get -qq update -y -o Acquire::http::Timeout=20 -o Acquire::Retries=2
+        sudo -E apt-get -qq update -y -o Acquire::http::Timeout=30 -o Acquire::Retries=3
         sudo -E apt-get -qq install -y \
           build-essential clang flex bison g++ gawk gcc-multilib g++-multilib \
           gettext git libncurses-dev libssl-dev python3 python3-distutils-extra \
